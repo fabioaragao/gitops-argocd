@@ -1,3 +1,9 @@
+## 0. Inicialização
+
+- [x] 0.1 Inicializar repositório git e estrutura de diretórios
+- [x] 0.2 Executar `openspec init` e criar change `gitops-argocd`
+- [x] 0.3 Criar proposal.md, tasks.md e specs de requisitos
+
 ## 1. ArgoCD
 
 - [ ] 1.1 Criar `argocd/install-values.yaml` com TLS off e resources para Kind

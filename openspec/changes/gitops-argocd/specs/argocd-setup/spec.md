@@ -24,3 +24,12 @@ O `setup.sh` SHALL verificar dependências antes de executar.
 
 WHEN `helm`, `kubectl` ou `kind` não estão instalados
 THEN o script SHALL exibir erro claro e encerrar com código não-zero
+
+### Requirement: values-configuration
+
+O arquivo `argocd/install-values.yaml` SHALL desabilitar TLS e configurar resources reduzidos para Kind.
+
+#### Scenario: TLS desabilitado
+
+WHEN ArgoCD é instalado com install-values.yaml
+THEN o server SHALL aceitar conexões HTTP sem redirect para HTTPS
