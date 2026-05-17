@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: podinfo
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/fabioaragao/gitops-argocd
+        revision: HEAD
+        directories:
+          - path: environments/*/podinfo
+  template:
+    metadata:
+      name: "podinfo-{{path[1]}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/fabioaragao/gitops-argocd
+        targetRevision: HEAD
+        path: "{{path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "podinfo-{{path[1]}}"
+      syncPolicy:
+        automated:
+          selfHeal: true
+          prune: true
+        syncOptions:
+          - CreateNamespace=true
