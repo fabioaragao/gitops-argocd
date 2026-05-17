@@ -1,0 +1,9 @@
+apiVersion: v2
+name: podinfo-staging
+description: podinfo deployment for staging environment
+type: application
+version: 1.0.0
+dependencies:
+  - name: podinfo
+    version: "6.3.0"
+    repository: "https://stefanprodan.github.io/podinfo"
