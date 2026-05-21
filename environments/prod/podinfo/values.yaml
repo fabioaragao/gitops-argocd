@@ -1,7 +1,7 @@
 podinfo:
   replicaCount: 3
   image:
-    tag: "6.7.3"
+    tag: "6.7.1"
   resources:
     requests:
       memory: "32Mi"
